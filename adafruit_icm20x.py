@@ -781,7 +781,7 @@ class ICM20948(ICM20X):  # pylint:disable=too-many-instance-attributes
     def magnetometer_data_rate(self) -> MagDataRate:
         """The rate at which the magnetometer takes measurements to update its output registers"""
         # read mag DR register
-        self._read_mag_register(_AK09916_CNTL2)
+        return self._read_mag_register(_AK09916_CNTL2)
 
     @magnetometer_data_rate.setter
     def magnetometer_data_rate(self, mag_rate: MagDataRate) -> None:
