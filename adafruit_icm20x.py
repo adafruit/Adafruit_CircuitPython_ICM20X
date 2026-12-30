@@ -461,7 +461,7 @@ class ICM20X:  # pylint:disable=too-many-instance-attributes
 
     @gyro_data_rate.setter
     def gyro_data_rate(self, value: int) -> None:
-        if value < self._gyro_rate_calc(4095) or value > self._gyro_rate_calc(0):
+        if value < self._gyro_rate_calc(255) or value > self._gyro_rate_calc(0):
             raise AttributeError("Gyro data rate must be between 4.30 and 1100.0")
         divisor = round((1100.0 - value) / value)
         self.gyro_data_rate_divisor = divisor
